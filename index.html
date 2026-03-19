@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salon Care – Fryzjer & Kosmetyka | Zduńska Wola</title>
+  <meta name="description" content="Salon fryzjersko-kosmetyczny Care w Zduńskiej Woli. Strzyżenie barber, manicure hybrydowy, brwi, rzęsy. Ocena 5.0 ⭐ (481 opinii). Umów wizytę przez Booksy!" />
+
+  <!-- Playfair Display + Inter (rekomendacja ui-ux-pro-max: Classic Elegant) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          /* Paleta: Unisex salon – elegancka, neutralna, złoto + zieleń */
+          colors: {
+            primary:   '#B8973A',   /* złoto */
+            'on-primary': '#FFFFFF',
+            secondary: '#2D4A3E',   /* głęboka zieleń */
+            accent:    '#1A1A1A',   /* prawie czarny */
+            bg:        '#F7F5F0',   /* ciepłe off-white */
+            fg:        '#1C1C1C',   /* niemal czarny */
+            card:      '#FFFFFF',
+            muted:     '#EFEDE8',
+            'muted-fg':'#6B6B6B',
+            border:    '#E2DED6',
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans:  ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Cienie – neutralne, eleganckie */
+    .shadow-soft  { box-shadow: 0 2px 16px rgba(28, 28, 28, 0.07), 0 1px 4px rgba(0,0,0,0.04); }
+    .shadow-softer{ box-shadow: 0 8px 40px rgba(28, 28, 28, 0.12), 0 2px 8px rgba(0,0,0,0.06); }
+
+    /* Floating navbar */
+    .nav-scrolled {
+      background: rgba(247, 245, 240, 0.96) !important;
+      box-shadow: 0 1px 24px rgba(28, 28, 28, 0.10);
+    }
+
+    /* Hero gradient – neutralny */
+    .hero-overlay {
+      background: linear-gradient(
+        120deg,
+        rgba(247, 245, 240, 0.85) 0%,
+        rgba(45, 74, 62, 0.08) 60%,
+        rgba(184, 151, 58, 0.05) 100%
+      );
+    }
+
+    /* Card hover */
+    .offer-card {
+      transition: transform 250ms ease, box-shadow 250ms ease;
+    }
+    .offer-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 48px rgba(28, 28, 28, 0.12);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 450ms ease, transform 450ms ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    /* Focus ring – WCAG AA */
+    :focus-visible {
+      outline: 2px solid #B8973A;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* Input focus */
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #B8973A;
+      background: #fff;
+    }
+  </style>
+</head>
+
+<body class="bg-bg font-sans text-fg antialiased">
+
+  <!-- ═══════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════════ -->
+  <header id="navbar" role="banner"
+          class="fixed top-4 left-4 right-4 z-50 transition-all duration-300 rounded-2xl">
+    <nav class="max-w-6xl mx-auto bg-white/80 backdrop-blur-md border border-border rounded-2xl
+                px-6 py-3 flex items-center justify-between"
+         aria-label="Nawigacja główna">
+
+      <!-- Logo -->
+      <a href="#hero" aria-label="CARE Salon Fryzjersko-Kosmetyczny – strona główna"
+         class="flex items-center gap-2.5 cursor-pointer">
+        <svg class="w-7 h-7 text-primary" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M16 8.5c-2.5 2.5-4 5-4 7.5s1.5 5 4 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M16 8.5c2.5 2.5 4 5 4 7.5s-1.5 5-4 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2" fill="currentColor"/>
+        </svg>
+        <span class="font-serif text-xl font-medium text-fg tracking-wide">
+          <em class="not-italic font-bold text-primary">CARE</em><span class="hidden sm:inline text-sm font-normal text-muted-fg ml-1.5 tracking-normal">Salon</span>
+        </span>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="hidden md:flex items-center gap-8 font-sans text-sm font-medium text-muted-fg" role="list">
+        <li><a href="#about"     class="hover:text-fg transition-colors duration-200 cursor-pointer">O nas</a></li>
+        <li><a href="#offer"     class="hover:text-fg transition-colors duration-200 cursor-pointer">Oferta</a></li>
+        <li><a href="#team"      class="hover:text-fg transition-colors duration-200 cursor-pointer">Zespół</a></li>
+        <li><a href="#portfolio" class="hover:text-fg transition-colors duration-200 cursor-pointer">Portfolio</a></li>
+        <li><a href="#contact"   class="hover:text-fg transition-colors duration-200 cursor-pointer">Kontakt</a></li>
+      </ul>
+
+      <!-- CTA -->
+      <a href="#contact"
+         class="hidden md:inline-flex items-center gap-2 bg-primary hover:bg-pink-600
+                text-white text-sm font-medium px-5 py-2.5 rounded-xl
+                transition-colors duration-200 cursor-pointer shadow-soft"
+         aria-label="Umów się na wizytę">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        Umów wizytę
+      </a>
+
+      <!-- Mobile toggle -->
+      <button id="menu-toggle" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobile-menu"
+              class="md:hidden p-2 rounded-lg hover:bg-muted transition-colors duration-200 cursor-pointer">
+        <svg id="icon-menu" class="w-5 h-5 text-fg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+        <svg id="icon-close" class="w-5 h-5 text-fg hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" role="navigation" aria-label="Menu mobilne"
+         class="hidden md:hidden max-w-6xl mx-auto mt-1 bg-white/96 backdrop-blur-md
+                border border-border rounded-2xl px-6 py-4">
+      <ul class="flex flex-col gap-4 text-sm font-medium text-muted-fg" role="list">
+        <li><a href="#about"     class="block py-1 hover:text-fg transition-colors duration-200 cursor-pointer">O nas</a></li>
+        <li><a href="#offer"     class="block py-1 hover:text-fg transition-colors duration-200 cursor-pointer">Oferta</a></li>
+        <li><a href="#team"      class="block py-1 hover:text-fg transition-colors duration-200 cursor-pointer">Zespół</a></li>
+        <li><a href="#portfolio" class="block py-1 hover:text-fg transition-colors duration-200 cursor-pointer">Portfolio</a></li>
+        <li><a href="#contact"   class="block py-1 hover:text-fg transition-colors duration-200 cursor-pointer">Kontakt</a></li>
+        <li class="pt-2 border-t border-border">
+          <a href="#contact" class="flex items-center justify-center gap-2 bg-primary hover:bg-pink-600
+                                    text-white px-4 py-2.5 rounded-xl transition-colors duration-200 cursor-pointer">
+            Umów wizytę
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ═══════════════════════════════════════════
+         HERO
+    ═══════════════════════════════════════════════ -->
+    <section id="hero" class="relative min-h-screen flex items-center overflow-hidden"
+             aria-labelledby="hero-heading">
+
+      <!-- Background gradient -->
+      <div class="absolute inset-0 bg-gradient-to-br from-bg via-secondary/20 to-accent/5" aria-hidden="true">
+        <div class="hero-overlay absolute inset-0"></div>
+      </div>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-6 pt-32 pb-20 w-full">
+        <div class="max-w-lg">
+
+          <!-- Eyebrow -->
+          <div class="inline-flex items-center gap-2 bg-white/70 backdrop-blur-sm
+                      border border-border rounded-full px-4 py-1.5 mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+            <span class="font-sans text-xs font-medium tracking-widest uppercase text-fg">
+              Salon Fryzjersko-Kosmetyczny
+            </span>
+          </div>
+
+          <h1 id="hero-heading"
+              class="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold leading-tight text-fg mb-6">
+            Poczuj się<br/>
+            <em class="not-italic text-primary">pięknie</em><br/>
+            każdego dnia
+          </h1>
+
+          <p class="font-sans text-base sm:text-lg text-muted-fg leading-relaxed mb-10 max-w-sm">
+            Profesjonalne zabiegi i stylizacja dla kobiet i mężczyzn. Twój wygląd, nasza pasja.
+          </p>
+
+          <div class="flex flex-wrap gap-4">
+            <a href="#contact"
+               class="inline-flex items-center gap-2 bg-primary hover:bg-pink-600
+                      text-white font-medium px-7 py-3.5 rounded-xl
+                      transition-colors duration-200 cursor-pointer shadow-softer"
+               aria-label="Umów wizytę w salonie">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              Umów wizytę
+            </a>
+            <a href="#offer"
+               class="inline-flex items-center gap-2 bg-white/80 hover:bg-white
+                      text-fg font-medium px-7 py-3.5 rounded-xl
+                      border border-border transition-colors duration-200 cursor-pointer"
+               aria-label="Zobacz ofertę">
+              Nasza oferta
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="mt-16 flex flex-wrap gap-8 sm:gap-12" aria-label="Liczby salonu">
+          <div>
+            <p class="font-serif text-3xl font-semibold text-fg">8+</p>
+            <p class="font-sans text-xs text-muted-fg mt-0.5">lat doświadczenia</p>
+          </div>
+          <div class="w-px h-10 bg-border self-center hidden sm:block" aria-hidden="true"></div>
+          <div>
+            <p class="font-serif text-3xl font-semibold text-fg">1 200+</p>
+            <p class="font-sans text-xs text-muted-fg mt-0.5">zadowolonych klientek</p>
+          </div>
+          <div class="w-px h-10 bg-border self-center hidden sm:block" aria-hidden="true"></div>
+          <div>
+            <p class="font-serif text-3xl font-semibold text-fg">30+</p>
+            <p class="font-sans text-xs text-muted-fg mt-0.5">rodzajów zabiegów</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll cue -->
+      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5 opacity-50" aria-hidden="true">
+        <span class="font-sans text-xs tracking-[0.2em] uppercase text-muted-fg">Scroll</span>
+        <svg class="w-4 h-4 text-muted-fg animate-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         O NAS
+    ═══════════════════════════════════════════════ -->
+    <section id="about" class="py-24 lg:py-32 bg-white" aria-labelledby="about-heading">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+          <!-- Photo column -->
+          <div class="reveal order-2 lg:order-1">
+            <div class="relative">
+              <!-- Decorative blob -->
+              <div class="absolute -top-6 -left-6 w-56 h-56 bg-secondary/30 rounded-full blur-3xl" aria-hidden="true"></div>
+              <div class="absolute -bottom-6 -right-6 w-40 h-40 bg-accent/10 rounded-full blur-3xl" aria-hidden="true"></div>
+
+              <div class="relative bg-muted rounded-3xl overflow-hidden aspect-[4/5] shadow-soft">
+                <img src="salon.jpg"
+                     alt="Widok salonu kosmetycznego Bella Cosmetica od zewnątrz"
+                     class="w-full h-full object-cover object-center"
+                     loading="lazy" />
+              </div>
+
+              <!-- Floating review card -->
+              <div class="absolute -bottom-5 -right-4 bg-white rounded-2xl shadow-softer p-4 border border-border max-w-[170px]">
+                <div class="flex gap-0.5 mb-1" aria-label="5 gwiazdek">
+                  <svg class="w-3.5 h-3.5 text-amber-400 fill-amber-400" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg class="w-3.5 h-3.5 text-amber-400 fill-amber-400" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg class="w-3.5 h-3.5 text-amber-400 fill-amber-400" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg class="w-3.5 h-3.5 text-amber-400 fill-amber-400" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <svg class="w-3.5 h-3.5 text-amber-400 fill-amber-400" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                <p class="font-serif text-xs text-fg leading-snug">"Najlepszy salon w mieście!"</p>
+                <p class="font-sans text-xs text-muted-fg mt-1">– Google Reviews</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Text column -->
+          <div class="reveal order-1 lg:order-2">
+            <p class="font-sans text-xs font-semibold tracking-[0.2em] uppercase text-primary mb-4">O nas</p>
+            <h2 id="about-heading"
+                class="font-serif text-4xl lg:text-5xl font-semibold text-fg leading-tight mb-6">
+              Pasja do piękna<br/>
+              <em class="not-italic text-primary">od ponad 8 lat</em>
+            </h2>
+            <p class="font-sans text-base text-muted-fg leading-relaxed mb-5">
+              Bella Cosmetica to miejsce, gdzie profesjonalizm spotyka się z ciepłą, domową atmosferą. Każda klientka jest dla nas wyjątkowa — dlatego zabiegi dobieramy indywidualnie.
+            </p>
+            <p class="font-sans text-base text-muted-fg leading-relaxed mb-8">
+              Korzystamy wyłącznie z certyfikowanych preparatów renomowanych marek. Nasz zespół regularnie uczestniczy w branżowych szkoleniach, by oferować Ci to, co najlepsze.
+            </p>
+
+            <ul class="space-y-5" role="list" aria-label="Nasze wartości">
+              <li class="flex items-start gap-4">
+                <div class="mt-0.5 w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                  <svg class="w-4 h-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div>
+                  <p class="font-sans text-sm font-semibold text-fg">Indywidualne podejście</p>
+                  <p class="font-sans text-sm text-muted-fg">Każdy zabieg dobieramy do Twojej skóry i oczekiwań.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-4">
+                <div class="mt-0.5 w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                  <svg class="w-4 h-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div>
+                  <p class="font-sans text-sm font-semibold text-fg">Certyfikowane preparaty</p>
+                  <p class="font-sans text-sm text-muted-fg">Tylko sprawdzone, bezpieczne kosmetyki renomowanych marek.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-4">
+                <div class="mt-0.5 w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                  <svg class="w-4 h-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div>
+                  <p class="font-sans text-sm font-semibold text-fg">Komfortowa przestrzeń</p>
+                  <p class="font-sans text-sm text-muted-fg">Zrelaksuj się w eleganckim, spokojnym wnętrzu.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         OFERTA
+    ═══════════════════════════════════════════════ -->
+    <section id="offer" class="py-24 lg:py-32 bg-bg" aria-labelledby="offer-heading">
+      <div class="max-w-6xl mx-auto px-6">
+
+        <div class="text-center max-w-xl mx-auto mb-16 reveal">
+          <p class="font-sans text-xs font-semibold tracking-[0.2em] uppercase text-primary mb-4">Oferta</p>
+          <h2 id="offer-heading"
+              class="font-serif text-4xl lg:text-5xl font-semibold text-fg leading-tight mb-4">
+            Zabiegi stworzone<br/>
+            <em class="not-italic text-primary">dla Ciebie</em>
+          </h2>
+          <p class="font-sans text-base text-muted-fg leading-relaxed">
+            Wybierz zabieg dopasowany do Twoich potrzeb. Każda wizyta to chwila tylko dla Ciebie.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" role="list" aria-label="Usługi salonu">
+
+          <!-- Strzyżenie barber -->
+          <article class="offer-card bg-card rounded-2xl p-7 border border-border shadow-soft cursor-pointer" role="listitem">
+            <div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center mb-5" aria-hidden="true">
+              <svg class="w-6 h-6 text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>
+                <line x1="20" y1="4" x2="8.12" y2="15.88"/>
+                <line x1="14.47" y1="14.48" x2="20" y2="20"/>
+                <line x1="8.12" y1="8.12" x2="12" y2="12"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-fg mb-2">Strzyżenie barber</h3>
+            <p class="font-sans text-sm text-muted-fg leading-relaxed mb-5">
+              Klasyczne strzyżenie męskie z precyzyjnym wykończeniem. Profesjonalny barber – Ruslan.
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="font-serif text-2xl font-semibold text-fg"><strong class="text-primary">50 zł</strong></span>
+              <span class="font-sans text-xs text-muted-fg bg-muted px-2 py-1 rounded-lg">30 min</span>
+            </div>
+          </article>
+
+          <!-- Combo włosy + broda -->
+          <article class="offer-card bg-card rounded-2xl p-7 border border-border shadow-soft cursor-pointer" role="listitem">
+            <div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center mb-5" aria-hidden="true">
+              <svg class="w-6 h-6 text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-fg mb-2">Combo: włosy + broda</h3>
+            <p class="font-sans text-sm text-muted-fg leading-relaxed mb-5">
+              Pełen pakiet barberski – strzyżenie i stylizacja brody w jednej wizycie.
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="font-serif text-2xl font-semibold text-fg"><strong class="text-primary">100 zł</strong></span>
+              <span class="font-sans text-xs text-muted-fg bg-muted px-2 py-1 rounded-lg">1 h</span>
+            </div>
+          </article>
+
+          <!-- Strzyżenie damskie -->
+          <article class="offer-card bg-card rounded-2xl p-7 border border-border shadow-soft cursor-pointer" role="listitem">
+            <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5" aria-hidden="true">
+              <svg class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 22V12M12 12C12 12 7 9 7 5a5 5 0 0 1 10 0c0 4-5 7-5 7z"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-fg mb-2">Strzyżenie damskie</h3>
+            <p class="font-sans text-sm text-muted-fg leading-relaxed mb-5">
+              Krótkie od 70 zł, średnie od 100 zł. Modelowanie i suszenie w cenie.
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="font-serif text-2xl font-semibold text-fg">od <strong class="text-primary">70 zł</strong></span>
+              <span class="font-sans text-xs text-muted-fg bg-muted px-2 py-1 rounded-lg">45–60 min</span>
+            </div>
+          </article>
+
+          <!-- Manicure hybrydowy -->
+          <article class="offer-card bg-card rounded-2xl p-7 border border-border shadow-soft cursor-pointer" role="listitem">
+            <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5" aria-hidden="true">
+              <svg class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                <line x1="6" y1="1" x2="6" y2="4"/>
+                <line x1="10" y1="1" x2="10" y2="4"/>
+                <line x1="14" y1="1" x2="14" y2="4"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-fg mb-2">Manicure hybrydowy</h3>
+            <p class="font-sans text-sm text-muted-fg leading-relaxed mb-5">
+              Trwały manicure hybrydowy. Przedłużanie żelem i uzupełnienia w ofercie.
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="font-serif text-2xl font-semibold text-fg">od <strong class="text-primary">130 zł</strong></span>
+              <span class="font-sans text-xs text-muted-fg bg-muted px-2 py-1 rounded-lg">1 h 40 min</span>
+            </div>
+          </article>
+
+          <!-- Henna brwi -->
+          <article class="offer-card bg-card rounded-2xl p-7 border border-border shadow-soft cursor-pointer" role="listitem">
+            <div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-5" aria-hidden="true">
+              <svg class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-fg mb-2">Henna brwi z regulacją</h3>
+            <p class="font-sans text-sm text-muted-fg leading-relaxed mb-5">
+              Podkreślenie i wymodelowanie brwi. Efekt naturalny, trwały kilka tygodni.
+            </p>
+            <div class="flex items-center justify-between">
+              <span class="font-serif text-2xl font-semibold text-fg"><strong class="text-primary">50 zł</strong></span>
+              <span class="font-sans text-xs text-muted-fg bg-muted px-2 py-1 rounded-lg">30 min</span>
+            </div>
+          </article>
+
+          <!-- Karta CTA Booksy -->
+          <article class="offer-card bg-gradient-to-br from-secondary to-secondary/80
+                          rounded-2xl p-7 cursor-pointer" role="listitem">
+            <div class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center mb-5" aria-hidden="true">
+              <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-white mb-2">30+ usług w ofercie</h3>
+            <p class="font-sans text-sm text-white/80 leading-relaxed mb-5">
+              Pełna lista z cenami dostępna na Booksy. Wybierz termin i specjalistę online.
+            </p>
+            <a href="https://booksy.com/pl-pl/177150_salon-fryzjersko-kosmetyczhy-care_salon-kosmetyczny_25301_zdunska-wola"
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 bg-primary text-white font-medium text-sm
+                      px-5 py-2.5 rounded-xl hover:bg-amber-600 transition-colors duration-200 cursor-pointer"
+               aria-label="Zobacz pełną ofertę na Booksy">
+              Cała oferta na Booksy
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         ZESPÓŁ
+    ═══════════════════════════════════════════════ -->
+    <section id="team" class="py-24 lg:py-32 bg-muted" aria-labelledby="team-heading">
+      <div class="max-w-6xl mx-auto px-6">
+
+        <div class="text-center max-w-xl mx-auto mb-16 reveal">
+          <p class="font-sans text-xs font-semibold tracking-[0.2em] uppercase text-primary mb-4">Nasz zespół</p>
+          <h2 id="team-heading"
+              class="font-serif text-4xl lg:text-5xl font-semibold text-fg leading-tight mb-4">
+            Pasja i<br/>
+            <em class="not-italic text-primary">doświadczenie</em>
+          </h2>
+          <p class="font-sans text-base text-muted-fg leading-relaxed">
+            Poznaj specjalistów, którzy zadbają o Ciebie w salonie Care.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-8 max-w-3xl mx-auto">
+
+          <!-- Oksana -->
+          <article class="reveal bg-card rounded-3xl overflow-hidden border border-border shadow-soft">
+            <div class="aspect-[4/5] overflow-hidden bg-muted">
+              <img src="oksana.jpg"
+                   alt="Oksana Pokutnia – fryzjerka i kosmetyczka w salonie Care"
+                   class="w-full h-full object-cover object-top" />
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-2xl font-semibold text-fg mb-1">Oksana</h3>
+              <p class="font-sans text-sm font-medium text-primary mb-3">Fryzjerka & Kosmetyczka</p>
+              <p class="font-sans text-sm text-muted-fg leading-relaxed">
+                Specjalizuje się w strzyżeniu i koloryzacji damskiej, manicure hybrydowym oraz stylizacji brwi i rzęs.
+              </p>
+            </div>
+          </article>
+
+          <!-- Ruslan -->
+          <article class="reveal bg-card rounded-3xl overflow-hidden border border-border shadow-soft">
+            <div class="aspect-[4/5] bg-secondary flex items-center justify-center">
+              <img src="logo_arealman.jpg"
+                   alt="Logo barbera Ruslana – CARE Salon"
+                   class="w-56 h-56 rounded-full object-cover" />
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-2xl font-semibold text-fg mb-1">Ruslan</h3>
+              <p class="font-sans text-sm font-medium text-primary mb-3">Barber</p>
+              <p class="font-sans text-sm text-muted-fg leading-relaxed">
+                Profesjonalny barber specjalizujący się w strzyżeniu i stylizacji brody. Precyzja i styl dla każdego.
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         OPINIE
+    ═══════════════════════════════════════════════ -->
+    <section class="py-20 bg-white overflow-hidden" aria-labelledby="testimonials-heading">
+      <div class="max-w-6xl mx-auto px-6">
+
+        <div class="text-center mb-12 reveal">
+          <p class="font-sans text-xs font-semibold tracking-[0.2em] uppercase text-primary mb-4">Opinie</p>
+          <h2 id="testimonials-heading"
+              class="font-serif text-4xl font-semibold text-fg">
+            Co mówią <em class="not-italic text-primary">nasze klientki</em>
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+
+          <blockquote class="reveal bg-bg rounded-2xl p-7 border border-border shadow-soft">
+            <div class="flex gap-1 mb-4" aria-label="Ocena 5 gwiazdek">
+              <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="font-sans text-sm text-muted-fg leading-relaxed mb-5">
+              "Cudowne miejsce! Zabieg na twarz był rewelacyjny. Skóra wygląda znacznie młodziej. Już umówiłam kolejną wizytę!"
+            </p>
+            <footer class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-primary/15 flex items-center justify-center" aria-hidden="true">
+                <span class="font-serif text-sm font-semibold text-primary">M</span>
+              </div>
+              <div>
+                <cite class="font-sans text-sm font-semibold text-fg not-italic">Marta K.</cite>
+                <p class="font-sans text-xs text-muted-fg">Stała klientka</p>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="reveal bg-bg rounded-2xl p-7 border border-border shadow-soft">
+            <div class="flex gap-1 mb-4" aria-label="Ocena 5 gwiazdek">
+              <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="font-sans text-sm text-muted-fg leading-relaxed mb-5">
+              "Najlepszy manicure hybrydowy w mieście! Lakier trzyma się świetnie już czwarty tydzień. Miła obsługa i relaksująca atmosfera."
+            </p>
+            <footer class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-accent/15 flex items-center justify-center" aria-hidden="true">
+                <span class="font-serif text-sm font-semibold text-accent">K</span>
+              </div>
+              <div>
+                <cite class="font-sans text-sm font-semibold text-fg not-italic">Karolina W.</cite>
+                <p class="font-sans text-xs text-muted-fg">Google Reviews</p>
+              </div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="reveal bg-bg rounded-2xl p-7 border border-border shadow-soft">
+            <div class="flex gap-1 mb-4" aria-label="Ocena 5 gwiazdek">
+              <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg class="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="font-sans text-sm text-muted-fg leading-relaxed mb-5">
+              "Laminacja brwi zmieniła moje życie! Rano nie muszę już ich malować. Rewelacyjny efekt, polecam każdej kobiecie!"
+            </p>
+            <footer class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-muted flex items-center justify-center" aria-hidden="true">
+                <span class="font-serif text-sm font-semibold text-muted-fg">A</span>
+              </div>
+              <div>
+                <cite class="font-sans text-sm font-semibold text-fg not-italic">Agnieszka P.</cite>
+                <p class="font-sans text-xs text-muted-fg">Facebook Reviews</p>
+              </div>
+            </footer>
+          </blockquote>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         BOOKSY – REZERWACJA ONLINE
+    ═══════════════════════════════════════════════ -->
+    <!-- ═══════════════════════════════════════════
+         PORTFOLIO
+    ═══════════════════════════════════════════════ -->
+    <section id="portfolio" class="py-24 lg:py-32 bg-white" aria-labelledby="portfolio-heading">
+      <div class="max-w-6xl mx-auto px-6">
+
+        <div class="text-center max-w-xl mx-auto mb-16 reveal">
+          <p class="font-sans text-xs font-semibold tracking-[0.2em] uppercase text-primary mb-4">Portfolio</p>
+          <h2 id="portfolio-heading"
+              class="font-serif text-4xl lg:text-5xl font-semibold text-fg leading-tight mb-4">
+            Nasze<br/>
+            <em class="not-italic text-primary">realizacje</em>
+          </h2>
+          <p class="font-sans text-base text-muted-fg leading-relaxed">
+            Każda fryzura, każdy zabieg – efekt, z którego jesteśmy dumni.
+          </p>
+        </div>
+
+        <!-- Masonry grid -->
+        <div class="columns-2 sm:columns-3 lg:columns-4 gap-4 space-y-4">
+
+          <figure class="reveal break-inside-avoid rounded-2xl overflow-hidden bg-muted">
+            <img src="p1.jpeg" alt="Manicure hybrydowy – niebieski z brokatem" class="w-full h-auto object-cover" loading="lazy" />
+          </figure>
+
+          <figure class="reveal break-inside-avoid rounded-2xl overflow-hidden bg-muted">
+            <img src="p2.jpeg" alt="Realizacja salonu Care" class="w-full h-auto object-cover" loading="lazy" />
+          </figure>
+
+          <figure class="reveal break-inside-avoid rounded-2xl overflow-hidden bg-muted">
+            <img src="p3.jpeg" alt="Realizacja salonu Care" class="w-full h-auto object-cover" loading="lazy" />
+          </figure>
+
+          <figure class="reveal break-inside-avoid rounded-2xl overflow-hidden bg-muted">
+            <img src="p4.jpeg" alt="Realizacja salonu Care" class="w-full h-auto object-cover" loading="lazy" />
+          </figure>
+
+          <figure class="reveal break-inside-avoid rounded-2xl overflow-hidden bg-muted">
+            <img src="p5.jpeg" alt="Realizacja salonu Care" class="w-full h-auto object-cover" loading="lazy" />
+          </figure>
+
+          <figure class="reveal break-inside-avoid rounded-2xl overflow-hidden bg-muted">
+            <img src="p6.jpeg" alt="Realizacja salonu Care" class="w-full h-auto object-cover" loading="lazy" />
+          </figure>
+
+          <figure class="reveal break-inside-avoid rounded-2xl overflow-hidden bg-muted">
+            <img src="p7.jpeg" alt="Realizacja salonu Care" class="w-full h-auto object-cover" loading="lazy" />
+          </figure>
+
+          <figure class="reveal break-inside-avoid rounded-2xl overflow-hidden bg-muted">
+            <img src="p8.jpeg" alt="Realizacja salonu Care" class="w-full h-auto object-cover" loading="lazy" />
+          </figure>
+
+          <figure class="reveal break-inside-avoid rounded-2xl overflow-hidden bg-muted">
+            <img src="p9.jpeg" alt="Realizacja salonu Care" class="w-full h-auto object-cover" loading="lazy" />
+          </figure>
+
+          <figure class="reveal break-inside-avoid rounded-2xl overflow-hidden bg-muted">
+            <img src="p10.jpeg" alt="Realizacja salonu Care" class="w-full h-auto object-cover" loading="lazy" />
+          </figure>
+
+        </div>
+
+        <div class="text-center mt-12">
+          <a href="https://booksy.com/pl-pl/177150_salon-fryzjersko-kosmetyczhy-care_salon-kosmetyczny_25301_zdunska-wola"
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 font-sans text-sm font-semibold text-primary
+                    hover:text-amber-600 transition-colors duration-200 cursor-pointer">
+            Zobacz więcej na Booksy
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <section id="booksy" class="py-20 bg-secondary" aria-labelledby="booksy-heading">
+      <div class="max-w-3xl mx-auto px-6 text-center">
+        <p class="font-sans text-xs font-semibold tracking-[0.2em] uppercase text-primary mb-4">Rezerwacja online</p>
+        <h2 id="booksy-heading"
+            class="font-serif text-4xl lg:text-5xl font-semibold text-white leading-tight mb-5">
+          Umów wizytę<br/>
+          <em class="not-italic text-primary">w kilka sekund</em>
+        </h2>
+        <p class="font-sans text-base text-white/70 leading-relaxed mb-10 max-w-xl mx-auto">
+          Wybierz termin, usługę i specjalistę bezpośrednio przez Booksy. Bez telefonów, 24/7.
+        </p>
+        <a href="https://booksy.com/pl-pl/177150_salon-fryzjersko-kosmetyczhy-care_salon-kosmetyczny_25301_zdunska-wola" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-3 bg-primary hover:bg-amber-600
+                  text-white font-sans font-semibold text-base
+                  px-10 py-4 rounded-2xl shadow-lg
+                  transition-colors duration-200 cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          Zarezerwuj przez Booksy
+        </a>
+        <p class="font-sans text-xs text-white/40 mt-5">Przeniesie Cię na stronę Booksy – rezerwacja bezpłatna</p>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         KONTAKT
+    ═══════════════════════════════════════════════ -->
+    <section id="contact" class="py-24 lg:py-32 bg-bg" aria-labelledby="contact-heading">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-16">
+
+          <!-- Info -->
+          <div class="reveal">
+            <p class="font-sans text-xs font-semibold tracking-[0.2em] uppercase text-primary mb-4">Kontakt</p>
+            <h2 id="contact-heading"
+                class="font-serif text-4xl lg:text-5xl font-semibold text-fg leading-tight mb-6">
+              Znajdź nas<br/>
+              <em class="not-italic text-primary">w Zduńskiej Woli</em>
+            </h2>
+            <p class="font-sans text-base text-muted-fg leading-relaxed mb-10">
+              Zadzwoń, napisz na social media lub wpadnij bezpośrednio. Czekamy na Ciebie!
+            </p>
+
+            <ul class="space-y-6" role="list" aria-label="Dane kontaktowe">
+              <li class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                  <svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="font-sans text-xs text-muted-fg mb-0.5">Telefon</p>
+                  <a href="tel:+48726564306"
+                     class="font-sans text-base font-semibold text-fg hover:text-primary transition-colors duration-200 cursor-pointer">
+                    726 564 306
+                  </a>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                  <svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="font-sans text-xs text-muted-fg mb-0.5">Adres</p>
+                  <a href="https://maps.google.com/?q=Łaska+7,+98-220+Zduńska+Wola"
+                     target="_blank" rel="noopener noreferrer"
+                     class="font-sans text-base font-semibold text-fg hover:text-primary transition-colors duration-200 cursor-pointer">
+                    ul. Łaska 7
+                  </a>
+                  <p class="font-sans text-sm text-muted-fg">98-220 Zduńska Wola</p>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                  <svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="font-sans text-xs text-muted-fg mb-0.5">Godziny otwarcia</p>
+                  <p class="font-sans text-sm font-semibold text-fg">Pn–Śr: 9:00 – 18:00</p>
+                  <p class="font-sans text-sm text-muted-fg">Czw–Pt: 9:00 – 19:00 &nbsp;|&nbsp; Sob: 9:00 – 14:00</p>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0" aria-hidden="true">
+                  <!-- Instagram icon -->
+                  <svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                    <circle cx="12" cy="12" r="4"/>
+                    <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="font-sans text-xs text-muted-fg mb-0.5">Social media</p>
+                  <div class="flex gap-3">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                       class="font-sans text-sm font-semibold text-fg hover:text-primary transition-colors duration-200 cursor-pointer">
+                      Instagram
+                    </a>
+                    <span class="text-border">|</span>
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+                       class="font-sans text-sm font-semibold text-fg hover:text-primary transition-colors duration-200 cursor-pointer">
+                      Facebook
+                    </a>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Mapa + CTA -->
+          <div class="reveal flex flex-col gap-5">
+
+            <!-- Mapa Google -->
+            <div class="rounded-3xl overflow-hidden border border-border shadow-soft" style="height: 280px;">
+              <iframe
+                title="Lokalizacja salonu Care – ul. Łaska 7, Zduńska Wola"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2465.!2d18.9476!3d51.6013!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x471bcf1a8c8c0001%3A0x1!2s%C5%81aska%207%2C%2098-220%20Zdu%C5%84ska%20Wola!5e0!3m2!1spl!2spl!4v1700000000000!5m2!1spl!2spl"
+                width="100%" height="100%"
+                style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+
+            <!-- Przyciski akcji -->
+            <a href="tel:+48726564306"
+               class="flex items-center gap-4 bg-card border border-border rounded-2xl px-6 py-4
+                      hover:border-primary hover:shadow-soft transition-all duration-200 cursor-pointer group">
+              <div class="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1.2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.8a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-sans text-xs text-muted-fg">Zadzwoń teraz</p>
+                <p class="font-sans text-base font-semibold text-fg group-hover:text-primary transition-colors duration-200">726 564 306</p>
+              </div>
+            </a>
+
+            <a href="https://booksy.com/pl-pl/177150_salon-fryzjersko-kosmetyczhy-care_salon-kosmetyczny_25301_zdunska-wola"
+               target="_blank" rel="noopener noreferrer"
+               class="flex items-center gap-4 bg-primary border border-primary rounded-2xl px-6 py-4
+                      hover:bg-amber-600 transition-colors duration-200 cursor-pointer">
+              <div class="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-sans text-xs text-white/70">Rezerwacja online 24/7</p>
+                <p class="font-sans text-base font-semibold text-white">Umów wizytę przez Booksy</p>
+              </div>
+            </a>
+
+            <div class="flex gap-3">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+                 class="flex-1 flex items-center justify-center gap-2 bg-card border border-border rounded-2xl px-4 py-3
+                        hover:border-primary transition-colors duration-200 cursor-pointer group">
+                <svg class="w-5 h-5 text-muted-fg group-hover:text-primary transition-colors duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <circle cx="12" cy="12" r="4"/>
+                  <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/>
+                </svg>
+                <span class="font-sans text-sm font-medium text-fg group-hover:text-primary transition-colors duration-200">Instagram</span>
+              </a>
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer"
+                 class="flex-1 flex items-center justify-center gap-2 bg-card border border-border rounded-2xl px-4 py-3
+                        hover:border-primary transition-colors duration-200 cursor-pointer group">
+                <svg class="w-5 h-5 text-muted-fg group-hover:text-primary transition-colors duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                </svg>
+                <span class="font-sans text-sm font-medium text-fg group-hover:text-primary transition-colors duration-200">Facebook</span>
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════ -->
+  <footer class="bg-fg text-white/60 py-12" role="contentinfo">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+
+        <a href="#hero" aria-label="CARE Salon – powrót na górę"
+           class="flex items-center gap-2 cursor-pointer">
+          <svg class="w-6 h-6 text-primary" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M16 8.5c-2.5 2.5-4 5-4 7.5s1.5 5 4 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M16 8.5c2.5 2.5 4 5 4 7.5s-1.5 5-4 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="16" cy="16" r="2" fill="currentColor"/>
+          </svg>
+          <span class="font-serif text-lg font-medium text-white">
+            <em class="not-italic font-bold text-primary">CARE</em>
+          </span>
+        </a>
+
+        <nav aria-label="Stopka – nawigacja">
+          <ul class="flex flex-wrap justify-center gap-6 font-sans text-sm" role="list">
+            <li><a href="#about"   class="hover:text-white transition-colors duration-200 cursor-pointer">O nas</a></li>
+            <li><a href="#offer"   class="hover:text-white transition-colors duration-200 cursor-pointer">Oferta</a></li>
+            <li><a href="#team"    class="hover:text-white transition-colors duration-200 cursor-pointer">Zespół</a></li>
+            <li><a href="#contact" class="hover:text-white transition-colors duration-200 cursor-pointer">Kontakt</a></li>
+          </ul>
+        </nav>
+
+        <p class="font-sans text-xs text-white/30">
+          &copy; <span id="year"></span> CARE Salon Fryzjersko-Kosmetyczny. Wszelkie prawa zastrzeżone.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('nav-scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // Mobile menu
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconMenu   = document.getElementById('icon-menu');
+    const iconClose  = document.getElementById('icon-close');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', isOpen);
+      iconMenu.classList.toggle('hidden', !isOpen);
+      iconClose.classList.toggle('hidden', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(!isOpen));
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconMenu.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Form
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form       = e.target;
+      const btn        = document.getElementById('submit-btn');
+      const btnText    = document.getElementById('btn-text');
+      const errorBox   = document.getElementById('form-error');
+      const successBox = document.getElementById('form-success');
+
+      errorBox.classList.add('hidden');
+      successBox.classList.add('hidden');
+
+      if (!form.name.value.trim() || !form.phone.value.trim()) {
+        errorBox.textContent = 'Proszę wypełnić pola Imię i nazwisko oraz Telefon.';
+        errorBox.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btnText.textContent = 'Wysyłanie...';
+
+      setTimeout(() => {
+        btn.disabled = false;
+        btnText.textContent = 'Wyślij i umów wizytę';
+        successBox.textContent = 'Dziękujemy! Odezwiemy się w ciągu 24 godzin.';
+        successBox.classList.remove('hidden');
+        form.reset();
+      }, 1500);
+    }
+  </script>
+
+</body>
+</html>
