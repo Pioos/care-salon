@@ -6,6 +6,17 @@
   <title>Salon Care – Fryzjer & Kosmetyka | Zduńska Wola</title>
   <meta name="description" content="Salon fryzjersko-kosmetyczny Care w Zduńskiej Woli. Strzyżenie barber, manicure hybrydowy, brwi, rzęsy. Ocena 5.0 ⭐ (481 opinii). Umów wizytę przez Booksy!" />
 
+  <!-- Open Graph – podgląd przy udostępnianiu linku -->
+  <meta property="og:type"        content="business.business" />
+  <meta property="og:title"       content="Salon Care – Fryzjer &amp; Kosmetyka | Zduńska Wola" />
+  <meta property="og:description" content="Salon fryzjersko-kosmetyczny Care w Zduńskiej Woli. Strzyżenie barber, manicure hybrydowy, brwi, rzęsy. Ocena 5.0 ⭐ (481 opinii)." />
+  <meta property="og:image"       content="salon.jpg" />
+  <meta property="og:locale"      content="pl_PL" />
+  <meta name="twitter:card"       content="summary_large_image" />
+  <meta name="twitter:title"      content="Salon Care – Fryzjer &amp; Kosmetyka | Zduńska Wola" />
+  <meta name="twitter:description" content="Salon fryzjersko-kosmetyczny Care w Zduńskiej Woli. Ocena 5.0 ⭐ (481 opinii)." />
+  <meta name="twitter:image"      content="salon.jpg" />
+
   <!-- Playfair Display + Inter (rekomendacja ui-ux-pro-max: Classic Elegant) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -243,6 +254,19 @@
                 <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
               </svg>
             </a>
+            <button id="share-btn"
+                    onclick="shareOrCopyPageLink(this)"
+                    class="inline-flex items-center gap-2 bg-white/80 hover:bg-white
+                           text-fg font-medium px-5 py-3.5 rounded-xl
+                           border border-border transition-colors duration-200 cursor-pointer"
+                    aria-label="Udostępnij stronę salonu">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+              Udostępnij
+            </button>
           </div>
         </div>
 
@@ -1008,6 +1032,44 @@
       });
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Generate page link for a specific section (or full page)
+    function generatePageLink(section) {
+      const base = window.location.origin + window.location.pathname;
+      return section ? `${base}#${section}` : base;
+    }
+
+    // Share or copy page link (Web Share API on mobile, clipboard on desktop)
+    function shareOrCopyPageLink(btn) {
+      const url   = generatePageLink();
+      const title = 'Salon Care – Fryzjer & Kosmetyka | Zduńska Wola';
+      const text  = 'Profesjonalne zabiegi fryzjerskie i kosmetyczne. Ocena 5.0 ⭐ (481 opinii).';
+
+      if (navigator.share) {
+        navigator.share({ title, text, url }).catch(() => {});
+        return;
+      }
+
+      navigator.clipboard.writeText(url).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Skopiowano!`;
+        setTimeout(() => { btn.innerHTML = original; }, 2000);
+      });
+    }
+
+    // Copy link to clipboard with visual feedback
+    function copyPageLink(section, btn) {
+      const url = generatePageLink(section);
+      navigator.clipboard.writeText(url).then(() => {
+        const original = btn.innerHTML;
+        btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+        btn.setAttribute('aria-label', 'Skopiowano!');
+        setTimeout(() => {
+          btn.innerHTML = original;
+          btn.setAttribute('aria-label', `Kopiuj link do sekcji ${section}`);
+        }, 1500);
+      });
+    }
 
     // Form
     function handleSubmit(e) {
